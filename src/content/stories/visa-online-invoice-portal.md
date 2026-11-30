@@ -1,55 +1,61 @@
 ---
-subtitle: 'The portal that invoices Visa member banks worldwide, built to run everywhere including IE7.'
+subtitle: 'A portal that invoices Visa member banks worldwide, including a separate path for browsers as old as IE7.'
 metrics:
   - value: 'IE7+'
-    label: 'browser support floor'
-  - value: 'Jenkins'
-    label: 'CI/CD on a dedicated build server'
-flow:
-  - 'Pricing data'
-  - 'Invoice generation'
-  - 'Portal UI'
-  - 'Member banks'
-flowCaption: 'How an invoice reaches a bank (simplified diagram)'
+    label: 'served by an essential version'
+  - value: 'PR checks'
+    label: 'coverage and Sonar issues'
+flowLoop:
+  before:
+    - title: 'Open the portal'
+      detail: 'A user arrives with whatever browser they have.'
+    - title: 'Check browser support'
+      detail: 'The app sends them to the right version automatically.'
+  branches:
+    - label: 'Browsers the main app supports'
+      steps:
+        - title: 'Main portal'
+          detail: 'The full interface.'
+    - label: 'Older browsers, back to IE7'
+      steps:
+        - title: 'Essential portal'
+          detail: 'A stripped-down version with the essentials, using jQuery and polyfills.'
+  after:
+    title: 'Same backend'
+    detail: 'One backend feeds both versions of the interface.'
+flowCaption: 'How a user reaches the right version (simplified)'
 ---
 
 ## Context
 
-Visa bills its member banks, and those invoices are generated and delivered
-through a portal. It was my first job, and the first thing I learned is that
-software with money on the other end of it is judged differently: the interface
-can be plain, but the number has to be right and the page has to open.
+The Visa Online Invoice Portal generates invoices for Visa’s member banks around
+the world. I contributed to the main portal. Support for IE7 and, later, the move
+to Angular 6 were efforts I drove, and I was the primary contributor to both for
+most of the work.
 
-"Has to open" meant every bank, on whatever they had. In practice the floor was
-Internet Explorer 7.
+While on the portal I needed accurate decimal calculations on the frontend, which
+led me to start [js-big-decimal](/stories/js-big-decimal/).
 
 ## What I did
 
-I helped build the portal itself, and set up the delivery around it: Jenkins
-CI/CD on a dedicated build server, so a change went from commit to a testable
-build without anyone assembling it by hand.
+For delivery, I set up a Jenkins pipeline for the branches of the IE7 portal, with
+the stages they needed. I also extended the main portal’s Jenkins setup to work
+with Sonar and Bitbucket, so coverage reports and Sonar issues were flagged in
+pull requests.
 
-The browser floor shaped the frontend more than any other constraint. Modern
-conveniences were checked against IE7 before they were used, and where the gap
-was too wide the feature was built twice rather than degraded into something
-that looked broken.
+Later, I started a drive to modernise the frontend with Angular 6, for better
+maintainability, and got management’s approval to go ahead.
 
-Later, as part of the 2018 work, I led the migration of the frontend to
-Angular 6 — for performance, compatibility and security, and with enough test
-coverage to make the cutover boring.
+## Supporting IE7
 
-## The hard part
+The main app used AngularJS and many modern browser functions that IE7 did not
+support. Rather than force one interface to fit every browser, the answer was a
+second, stripped-down version with the essential features, built with jQuery and
+polyfills.
 
-Supporting a browser a decade out of date while the rest of the stack moves
-forward is a discipline problem, not a technical one. It is very easy to write
-the modern version and assume someone will catch the regression.
-
-The migration years later had the opposite difficulty: replacing the frontend of
-a system that was live globally, where the fallback plan cannot be "roll back
-and try again next quarter" because banks are being invoiced in the meantime.
+Both versions used the same backend. The app checked what the browser supported
+and routed the user to the new or the old interface automatically.
 
 ## Outcome
 
-The portal was live globally as of 2020, invoicing member banks worldwide. The
-Angular 6 migration shipped with the performance and security improvements it
-was scoped for, and the CI/CD setup outlived my time on the team.
+The portal was already live by the time I moved on to Global OpCerts.

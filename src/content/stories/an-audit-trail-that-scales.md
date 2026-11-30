@@ -1,7 +1,7 @@
 ---
 subtitle: 'Batch imports were slow. The fix was to group audit writes without leaving history noticeably behind.'
 metrics:
-  - value: '50%+'
+  - value: '50%'
     label: 'faster responses'
   - value: 'A/B'
     label: 'metrics used in tuning'
@@ -67,4 +67,4 @@ little effect on someone running one. In the UI, it appeared instant.
 
 ## Outcome
 
-Operating cost fell by 30% and response times improved by more than 50%.
+Operating cost fell by 30% and response times improved by 50%.
