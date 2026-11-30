@@ -2,7 +2,7 @@
   "profile": {
     "name": "Niladri Roy",
     "headline": "Taking things from design to production, and beyond.",
-    "intro": "Eleven years across Visa, Informatica and Salesforce, owning the full stack—UI, services, data, the ML behind it. AI enrichment that lifted sales 20%. An audit trail that's 30% cheaper and twice as fast. An npm library at 5M+ downloads, still running. Outside work: my own server, writing, photography.",
+    "intro": "Eleven years across Visa, Informatica and Salesforce, owning the full stack—UI, services, data, the ML behind it. AI enrichment that lifted sales 20%. An audit trail that's 30% cheaper and twice as fast. An npm library at 13M+ downloads, still running. Outside work: my own server, writing, photography.",
     "current": {
       "title": "Senior Member of Technical Staff",
       "org": "Salesforce",
@@ -429,7 +429,7 @@
           "team": "Revenue & Pricing Systems",
           "loc": "Bangalore",
           "dates": "Aug 2015 — Apr 2018",
-          "summary": "First job: built the portal that invoices Visa’s member banks worldwide, and on the side wrote a library that now has 5M+ downloads.",
+          "summary": "First job: built the portal that invoices Visa’s member banks worldwide, and on the side wrote a library that now has 13M+ downloads.",
           "projects": [
             {
               "title": "Visa Online Invoice Portal",
@@ -449,7 +449,7 @@
             },
             {
               "title": "js-big-decimal",
-              "description": "Published an npm package for exact decimal arithmetic in JavaScript, for very large and very small numbers. More than 5 million downloads so far.",
+              "description": "Published an npm package for exact decimal arithmetic in JavaScript, for very large and very small numbers. More than 13 million downloads so far, and over 100,000 a week.",
               "skills": [
                 "Open source"
               ],
@@ -506,7 +506,7 @@
       "slug": "js-big-decimal",
       "title": "js-big-decimal",
       "org": "Open source, 2015–2018",
-      "metric": "5M+",
+      "metric": "13M+",
       "metricLabel": "downloads",
       "summary": "A small library for exact decimal arithmetic in JavaScript, published while at Visa.",
       "layers": [
