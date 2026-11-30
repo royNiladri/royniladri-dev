@@ -1,0 +1,299 @@
+---
+/**
+ * Flow diagram with a fork and a return loop: shared steps, two alternative
+ * paths, then one step that links back to the last shared step.
+ */
+interface Step {
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  before: Step[];
+  branches: { label: string; steps: Step[] }[];
+  after: Step;
+  /** Says in words what the return line shows. */
+  returnLabel: string;
+  /** What follows the last step; drawn below the return loop. */
+  outcome?: Step;
+}
+
+const { before, branches, after, returnLabel, outcome } = Astro.props;
+
+const lead = before.slice(0, -1);
+const anchor = before[before.length - 1]!;
+---
+
+<div class="loop-flow">
+  {
+    lead.map((step) => (
+      <>
+        <div class="node">
+          <span class="name">{step.title}</span>
+          <span class="detail">{step.detail}</span>
+        </div>
+        <span class="down" aria-hidden="true" />
+      </>
+    ))
+  }
+
+  <div class="cycle">
+    <span class="rail" aria-hidden="true"></span>
+
+    <div class="node">
+      <span class="name">{anchor.title}</span>
+      <span class="detail">{anchor.detail}</span>
+    </div>
+
+    <span class="down" aria-hidden="true"></span>
+
+    <div class="branches">
+      {
+        branches.map((branch) => (
+          <div class="branch">
+            <p class="path">{branch.label}</p>
+            <ol>
+              {branch.steps.map((step) => (
+                <li class="node">
+                  <span class="name">{step.title}</span>
+                  <span class="detail">{step.detail}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+
+    <span class="down join" aria-hidden="true"></span>
+
+    <div class="node last">
+      <span class="name">{after.title}</span>
+      <span class="detail">{after.detail}</span>
+      <span class="return"><span aria-hidden="true">↺</span> {returnLabel}</span>
+    </div>
+  </div>
+
+  {
+    outcome && (
+      <>
+        <span class="down" aria-hidden="true" />
+        <div class="node outcome">
+          <span class="name">{outcome.title}</span>
+          <span class="detail">{outcome.detail}</span>
+        </div>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .loop-flow {
+    --stem: 28px;
+    --gap: 16px;
+    --rail: 30px;
+    display: flex;
+    flex-direction: column;
+    /* Shared steps line up with the nodes inside the loop. */
+    padding-left: var(--rail);
+  }
+
+  .node {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-btn);
+  }
+
+  .name {
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: var(--r-chip);
+    background: var(--soft);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .detail {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--mute);
+  }
+
+  /* Connector with an arrowhead, drawn so it can meet the fork lines. */
+  .down {
+    position: relative;
+    height: var(--stem);
+  }
+
+  .down::before,
+  .branches::before,
+  .branches::after {
+    content: '';
+    position: absolute;
+  }
+
+  .down::before {
+    left: 50%;
+    top: 0;
+    bottom: 6px;
+    border-left: 2px solid var(--mute);
+    transform: translateX(-1px);
+  }
+
+  .down::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    border: 5px solid transparent;
+    border-bottom: 0;
+    border-top: 7px solid var(--mute);
+    transform: translateX(-50%);
+  }
+
+  .cycle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The return line: out of the last node, up, and back into the anchor. */
+  .rail {
+    position: absolute;
+    left: calc(-1 * var(--rail) + 4px);
+    width: calc(var(--rail) - 4px);
+    top: 28px;
+    bottom: 28px;
+    border: 2px dashed var(--acc);
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .rail::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -7px;
+    border: 6px solid transparent;
+    border-right: 0;
+    border-left: 9px solid var(--acc);
+  }
+
+  .branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding-block: var(--stem);
+  }
+
+  /* Fork above and join below: a bar from the middle of one path to the other,
+     with a short drop at each end. */
+  .branches::before,
+  .branches::after {
+    left: calc((100% - var(--gap)) / 4);
+    right: calc((100% - var(--gap)) / 4);
+    height: var(--stem);
+    border-inline: 2px solid var(--mute);
+  }
+
+  .branches::before {
+    top: 0;
+    border-top: 2px solid var(--mute);
+  }
+
+  .branches::after {
+    bottom: 0;
+    border-bottom: 2px solid var(--mute);
+  }
+
+  .branch {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--r-card);
+    background: var(--soft);
+  }
+
+  .path {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .branch ol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .branch .node {
+    position: relative;
+    background: var(--card);
+  }
+
+  .branch .node:last-child {
+    flex: 1;
+  }
+
+  .branch .node + .node::before {
+    content: '↓' / '';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--mute);
+  }
+
+  .last {
+    border: 2px solid var(--acc);
+  }
+
+  .return {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--acc);
+  }
+
+  @media (max-width: 640px) {
+    .loop-flow {
+      --rail: 22px;
+    }
+
+    /* Too narrow to sit side by side: stack the paths and say "or". */
+    .branches {
+      grid-template-columns: 1fr;
+      row-gap: 34px;
+      padding-block: 0;
+    }
+
+    .branches::before,
+    .branches::after {
+      display: none;
+    }
+
+    .branch + .branch {
+      position: relative;
+    }
+
+    .branch + .branch::before {
+      content: 'or';
+      position: absolute;
+      top: -27px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mute);
+    }
+  }
+</style>

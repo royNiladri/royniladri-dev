@@ -4,6 +4,8 @@ import { glob } from 'astro/loaders';
 // instance Astro validates with, so schemas stay in step with the runtime.
 import { z } from 'astro/zod';
 
+const step = z.object({ title: z.string(), detail: z.string() });
+
 /**
  * Long-form case studies.
  *
@@ -24,6 +26,19 @@ const stories = defineCollection({
       .default([]),
     /** Text-box flow diagram. Omit to hide the figure. */
     flow: z.array(z.string()).default([]),
+    /** Diagram with two alternative paths and a return loop. */
+    flowLoop: z
+      .object({
+        before: z.array(step).min(1),
+        branches: z
+          .array(z.object({ label: z.string(), steps: z.array(step).min(1) }))
+          .length(2),
+        after: step,
+        returnLabel: z.string(),
+        /** What follows the second save; sits outside the return loop. */
+        outcome: step.optional(),
+      })
+      .optional(),
     flowCaption: z.string().default('How it flows (simplified diagram)'),
   }),
 });
