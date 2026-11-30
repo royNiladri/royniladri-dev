@@ -3,8 +3,11 @@ name: Build check
 on:
   pull_request:
     branches: [master]
-  push:
-    branches-ignore: [master]
+
+# A newer push to a pull request makes the run in progress obsolete.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
