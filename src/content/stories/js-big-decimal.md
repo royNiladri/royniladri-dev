@@ -46,6 +46,6 @@ the bar for changing behaviour goes up permanently.
 
 ## Outcome
 
-More than five million downloads so far. It is the piece of my work most likely
-to be running somewhere I will never hear about, which is a strange and good
-thing about open source.
+More than 13 million downloads so far, and over 100,000 a week. It is the piece
+of my work most likely to be running somewhere I will never hear about, which is
+a strange and good thing about open source.

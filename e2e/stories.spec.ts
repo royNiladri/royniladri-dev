@@ -41,6 +41,19 @@ for (const study of caseStudies) {
   });
 }
 
+test('the enrichment diagram shows both paths and the loop back', async ({
+  page,
+}) => {
+  await page.goto('/stories/ai-enrichment-inside-mdm');
+
+  const diagram = page.locator('.loop-flow');
+  await expect(diagram.locator('.branch')).toHaveCount(2);
+  await expect(diagram.getByText('Suggestion path')).toBeVisible();
+  await expect(diagram.getByText(/^Auto-accept path/)).toBeVisible();
+  await expect(diagram.locator('.return')).toContainText('enrichment skipped');
+  await expect(diagram.locator('.outcome')).toContainText('UI refresh');
+});
+
 test('a story deep-links into the matching role in the work history', async ({
   page,
 }) => {

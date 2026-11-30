@@ -2,7 +2,7 @@
   "profile": {
     "name": "Niladri Roy",
     "headline": "Taking things from design to production, and beyond.",
-    "intro": "Eleven years across Visa, Informatica and Salesforce, owning the full stack—UI, services, data, the ML behind it. AI enrichment that lifted sales 20%. An audit trail that's 30% cheaper and twice as fast. An npm library at 5M+ downloads, still running. Outside work: my own server, writing, photography.",
+    "intro": "Eleven years across Visa, Informatica and Salesforce, building across UI, services, data and AI. Copilot features that cut manual data entry by 80%. Validation 35% faster on 5-million-record runs. An audit trail with 50% faster responses at 30% lower cost. An npm library at 13M+ downloads. Outside work: my own server, writing, photography.",
     "current": {
       "title": "Senior Member of Technical Staff",
       "org": "Salesforce",
@@ -36,7 +36,7 @@
       "id": "sf",
       "name": "Salesforce",
       "years": "2026 — now",
-      "tenure": "8 mo",
+      "tenure": "10 mo",
       "note": "The Informatica MDM team moved to Salesforce with the acquisition. Same product and team, new parent company.",
       "roles": [
         {
@@ -46,11 +46,11 @@
           "team": "Master Data Management, R&D",
           "loc": "Bangalore",
           "dates": "Feb 2026 — Present",
-          "summary": "Came over with the acquisition and became the person the hardest customer bugs land on: two P1s at once, and a validation leak three layers deep.",
+          "summary": "Feature delivery and production support across the configuration app, Business UI, enrichment service and business entity service.",
           "projects": [
             {
               "title": "Two concurrent P1 escalations",
-              "description": "Two customer-blocking P1s at the same time, on top of a steady load of around 21 open issues: a dependent picklist that stayed greyed out after an enrichment rule filled its parent from another section, fixed in the UI and shipped as an emergency patch, and a data-quality validation error that kept resurfacing after the failing section of the record was deleted.",
+              "description": "Resolved two customer-blocking P1s at the same time, while carrying 20+ open issues. Both shipped as emergency patches with zero regressions.",
               "skills": [
                 "Production support",
                 "Full stack"
@@ -67,7 +67,7 @@
             },
             {
               "title": "A validation leak, three layers deep",
-              "description": "Root-caused and fixed a multi-layered data-quality validation leak for an enterprise customer, tracing it through each layer instead of patching the symptom. Took it through two rounds of architect review, including correcting a design that assumed the failure couldn't happen, and shipped it behind a feature flag across two services.",
+              "description": "Root-caused an enterprise customer’s data-quality validation leak across three architectural layers. Corrected a design assumption through two rounds of architect review, and shipped the fix behind a feature flag across two services.",
               "skills": [
                 "Production support",
                 "Backend"
@@ -81,8 +81,8 @@
               "caseStudy": null
             },
             {
-              "title": "Transition mapping in the config UI",
-              "description": "Built transition mapping in the config UI end to end, the feature that lets a rule pull field inputs from a related business entity, covering both the create-and-edit path and the read-only view from the design spec. Then kept it solid under real use: a P1 fixed as an emergency patch, plus five more mapping-correctness fixes, including a bounded, cycle-safe redesign of how referenced fields expand and a read-side bug that would have let a save silently fail while still looking right.",
+              "title": "Rules across related entities",
+              "description": "Part of an epic that lets rules read fields from related business entities. Built the configuration side: the screen now expands linked records lazily across multiple levels, up to a set hop limit, so large models are no longer silently truncated. Also fixed saving and reloading of cross-model mappings to system fields.",
               "skills": [
                 "Full stack",
                 "Backend"
@@ -98,7 +98,7 @@
             },
             {
               "title": "Lenient validation for draft records",
-              "description": "Delivered the semantics that let a draft record save even when some rules fail, across every combination of the enable-rejection and reject-on-failure toggles, and backed it with a full test matrix. Shipped in the 2026.04 release.",
+              "description": "Made validation lenient for drafts: saving now succeeds and shows errors on the saved record, while submitting is still blocked. Tested across feature toggles.",
               "skills": [
                 "Backend"
               ],
@@ -113,14 +113,14 @@
           ]
         }
       ],
-      "years_numeric": 0.65,
+      "years_numeric": 0.83,
       "logo": "/images/logos/sf.svg"
     },
     {
       "id": "inf",
       "name": "Informatica",
       "years": "2020 — 2026",
-      "tenure": "5 yr 10 mo",
+      "tenure": "5 yr 11 mo",
       "note": "Master Data Management R&D. MDM is how large companies keep one trusted record of each customer, product and supplier.",
       "roles": [
         {
@@ -130,11 +130,33 @@
           "team": "Master Data Management, R&D",
           "loc": "Bangalore",
           "dates": "Apr 2024 — Jan 2026",
-          "summary": "Senior IC across MDM UI and services. Took Dynamic Fields from design doc to production on the date we committed to.",
+          "summary": "AI-assisted data entry, workflow UI and the validation framework, from design doc to production.",
           "projects": [
             {
+              "title": "CLAIRE Copilot: PDF parsing and enrichment",
+              "description": "Designed and delivered Copilot PDF parsing and single-record enrichment with multiple stakeholders, including record lock and refresh and draft publish flows. Fixed critical beta issues, shipped to customers, and cut manual data entry by 80%.",
+              "skills": [
+                "AI/ML",
+                "Full stack"
+              ],
+              "tech": [],
+              "highlight": true,
+              "caseStudy": null
+            },
+            {
+              "title": "Validation performance at scale",
+              "description": "Cut validation latency by 35% on 5-million-record runs, and doubled write throughput for trust-score downgrades through batching and asynchronous persistence.",
+              "skills": [
+                "Backend",
+                "Performance"
+              ],
+              "tech": [],
+              "highlight": true,
+              "caseStudy": null
+            },
+            {
               "title": "Dynamic fields in workflows",
-              "description": "Led design and delivery of an epic that lets reviewers see and edit dynamic field definitions and values inside a workflow. Shipped on schedule, with quality and performance intact, to production in October.",
+              "description": "Led design and delivery of an epic that lets reviewers see and edit dynamic field definitions and values inside human task workflows. Shipped on the committed date, meeting quality and performance goals.",
               "skills": [
                 "Full stack",
                 "Leadership"
@@ -149,6 +171,49 @@
               ],
               "highlight": true,
               "caseStudy": null
+            },
+            {
+              "title": "Validation rules and external systems",
+              "description": "Built the framework’s first input and output transformers, mapping nested record data to and from external validation systems. Added multi-rule scenarios, flexible datatype conversion and nested field groups, and made rules run once across scenarios.",
+              "skills": [
+                "Backend"
+              ],
+              "tech": [],
+              "highlight": true,
+              "caseStudy": null
+            },
+            {
+              "title": "Design docs and mentoring",
+              "description": "Wrote 10+ design docs and playbooks, and cut the bug reopen rate by 30%. Mentored 6–8 developers and reviewed pull requests for 10+ engineers.",
+              "skills": [
+                "Leadership",
+                "Mentorship"
+              ],
+              "tech": [],
+              "highlight": true,
+              "caseStudy": null
+            },
+            {
+              "title": "Reliability and access control",
+              "description": "Resolved 15+ P0 and P1 issues across releases, and added role-based access checks to validation, which unblocked record creation for those users.",
+              "skills": [
+                "Production support",
+                "Backend"
+              ],
+              "tech": [],
+              "highlight": false,
+              "caseStudy": null
+            },
+            {
+              "title": "Cross-team API delivery",
+              "description": "Worked with three teams to deliver backend-for-frontend changes, plus trust-downgrade handling for a platform migration.",
+              "skills": [
+                "Backend",
+                "Leadership"
+              ],
+              "tech": [],
+              "highlight": false,
+              "caseStudy": null
             }
           ]
         },
@@ -158,12 +223,12 @@
           "yr": "2020 — 24",
           "team": "Master Data Management, R&D",
           "loc": "Bangalore",
-          "dates": "Apr 2020 — Mar 2024",
+          "dates": "Mar 2020 — Mar 2024",
           "summary": "Four years that started with rescuing a fragile editor and ended with AI enrichment on the Informatica World stage.",
           "projects": [
             {
               "title": "AI enrichment integration",
-              "description": "Brought AI-generated enrichment into the MDM product lifecycle. Showcased at Informatica World 2023, where it contributed to a sales lift of more than 20%. Work spanned UI, backend service, model serving, BPEL and Elasticsearch tuning, plus parallel prediction for batch jobs.",
+              "description": "Built a cloud record-enrichment service and its recommendation panel in the business UI, working across BPEL and Elasticsearch, with parallel prediction for batch jobs. Showcased at Informatica World 2023, and its documentation sped up adoption across 5 teams.",
               "skills": [
                 "AI/ML",
                 "Full stack"
@@ -171,8 +236,6 @@
               "tech": [
                 "Java",
                 "Spring",
-                "Python",
-                "TensorFlow",
                 "MongoDB",
                 "Elasticsearch",
                 "React",
@@ -183,7 +246,7 @@
             },
             {
               "title": "Enrichment with LLMs",
-              "description": "Worked across teams to rebuild the enrichment framework so it could call multiple external systems, including fine-tuned internal LLMs based on ChatGPT.",
+              "description": "Rebuilt the enrichment framework to work with multiple external systems, including internal ChatGPT-based LLMs.",
               "skills": [
                 "AI/ML",
                 "Full stack"
@@ -201,7 +264,7 @@
             },
             {
               "title": "Audit trail performance",
-              "description": "Added Elasticsearch batching for import jobs and measured it with A/B performance metrics. Brought search, lifecycle management, disaster recovery and eventual consistency. Operating cost fell 30% and response times improved by more than 50%.",
+              "description": "Added Elasticsearch batching for import jobs and measured it with A/B performance metrics. Brought search, lifecycle management, disaster recovery and eventual consistency. Improved response time by 50% and reduced operating cost by 30%.",
               "skills": [
                 "Backend",
                 "Performance"
@@ -245,6 +308,30 @@
                 "TypeScript"
               ],
               "highlight": true,
+              "caseStudy": null
+            },
+            {
+              "title": "Engineering practices",
+              "description": "Introduced pull request templates, ESLint and TypeScript rules, and CI gates, cutting build failures by 25%.",
+              "skills": [
+                "CI/CD",
+                "Frontend",
+                "Leadership"
+              ],
+              "tech": [
+                "TypeScript"
+              ],
+              "highlight": true,
+              "caseStudy": null
+            },
+            {
+              "title": "Accessibility in the Business UI",
+              "description": "Worked with the team on accessibility improvements to the codebase shared by the Product, Customer and Supplier 360 applications.",
+              "skills": [
+                "Frontend"
+              ],
+              "tech": [],
+              "highlight": false,
               "caseStudy": null
             },
             {
@@ -328,7 +415,7 @@
           ]
         }
       ],
-      "years_numeric": 5.8,
+      "years_numeric": 5.9,
       "logo": "/images/logos/infa.jpeg"
     },
     {
@@ -344,7 +431,7 @@
           "yr": "2018 — 20",
           "team": "Engineering Application & Analytics",
           "loc": "Bangalore",
-          "dates": "Apr 2018 — Feb 2020",
+          "dates": "Mar 2018 — Jan 2020",
           "summary": "Moved a global invoicing portal to modern Angular, started an internal tech forum, and began teaching across the org.",
           "projects": [
             {
@@ -391,7 +478,7 @@
             },
             {
               "title": "Global OpCerts",
-              "description": "UI improvements, performance work and code-quality monitoring on a major, well-funded EAA application.",
+              "description": "UI, performance and code-quality improvements on a major Engineering Application and Analytics product.",
               "skills": [
                 "Frontend",
                 "Performance"
@@ -428,12 +515,12 @@
           "yr": "2015 — 18",
           "team": "Revenue & Pricing Systems",
           "loc": "Bangalore",
-          "dates": "Aug 2015 — Apr 2018",
-          "summary": "First job: built the portal that invoices Visa’s member banks worldwide, and on the side wrote a library that now has 5M+ downloads.",
+          "dates": "Jul 2015 — Mar 2018",
+          "summary": "First job: built the portal that invoices Visa’s member banks worldwide, and on the side wrote a library that now has 13M+ downloads.",
           "projects": [
             {
               "title": "Visa Online Invoice Portal",
-              "description": "Helped build the portal that generates invoices for member banks worldwide. Set up Jenkins CI/CD on a dedicated build server and kept it compatible back to IE7. Live globally as of 2020.",
+              "description": "Contributed to the portal that generates invoices for member banks worldwide. Set up its Jenkins CI/CD pipeline on a dedicated build server and kept it compatible back to IE7.",
               "skills": [
                 "Full stack",
                 "CI/CD"
@@ -449,7 +536,7 @@
             },
             {
               "title": "js-big-decimal",
-              "description": "Published an npm package for exact decimal arithmetic in JavaScript, for very large and very small numbers. More than 5 million downloads so far.",
+              "description": "Published an npm package for exact decimal arithmetic in JavaScript, for very large and very small numbers. More than 13 million downloads so far, and over 100,000 a week.",
               "skills": [
                 "Open source"
               ],
@@ -477,13 +564,12 @@
       "slug": "ai-enrichment-inside-mdm",
       "title": "AI enrichment inside MDM",
       "org": "Informatica, 2023",
-      "metric": "+20%",
-      "metricLabel": "sales lift after Informatica World 2023",
-      "summary": "AI-generated enrichment across the product record lifecycle: UI, service, model serving, BPEL and Elasticsearch.",
+      "metric": "4",
+      "metricLabel": "areas, from business UI to search index",
+      "summary": "AI enrichment on record save, across the business UI, enrichment service, BPEL workflows and Elasticsearch.",
       "layers": [
-        "UI",
+        "Business UI",
         "Service",
-        "Model serving",
         "BPEL",
         "Elasticsearch"
       ]
@@ -506,7 +592,7 @@
       "slug": "js-big-decimal",
       "title": "js-big-decimal",
       "org": "Open source, 2015–2018",
-      "metric": "5M+",
+      "metric": "13M+",
       "metricLabel": "downloads",
       "summary": "A small library for exact decimal arithmetic in JavaScript, published while at Visa.",
       "layers": [
@@ -530,6 +616,57 @@
       ]
     }
   ],
+  "aiWork": {
+    "intro": "Agent tooling at work, a personal project and graduate work in machine learning.",
+    "featured": {
+      "eyebrow": "Personal project · weekend sprint, Nov 2026",
+      "title": "Hisaab: a household finance agent",
+      "summary": "An agent that answers questions about household money. A cloud model does the reasoning, and the design masks names and account numbers on my own machine first.",
+      "points": [
+        "A LangGraph agent loop that pauses for approval before it writes anything. I built the project with an AI coding assistant and wrote the graph wiring myself.",
+        "SQL for exact numbers, and retrieval (RAG) for loan, insurance and rent documents.",
+        "Outgoing cloud requests are scanned first. If the check finds something sensitive, a local model takes over.",
+        "Evals on 12 synthetic questions: the hybrid setup passed 11 and the local-only setup 10. Both scored 10 before one wording check was widened."
+      ],
+      "status": "A beta learning project that uses only synthetic data. It has known privacy gaps and is not safe for real financial data.",
+      "link": {
+        "label": "Hisaab on GitHub",
+        "url": "https://github.com/royNiladri/hisaab"
+      },
+      "tech": [
+        "Python",
+        "LangGraph",
+        "Claude",
+        "Ollama",
+        "RAG",
+        "SQLite",
+        "MLflow",
+        "Gradio"
+      ]
+    },
+    "items": [
+      {
+        "title": "Claude agent skills",
+        "source": "At work and in personal projects",
+        "description": "Markdown-based skills for Claude. At work, I enriched our repositories so the team can make better use of Claude, and contributed to shared “tribal knowledge”: team know-how written down to keep agents focused on our code and less likely to hallucinate."
+      },
+      {
+        "title": "Machine learning and trading",
+        "source": "Georgia Tech, Python",
+        "description": "Compared supervised learners, applied randomized optimization, clustering and reinforcement learning, and trained a model to predict trades and track portfolio performance."
+      },
+      {
+        "title": "Artificial intelligence",
+        "source": "Georgia Tech, Python",
+        "description": "Implemented A* search and its variants, alpha-beta game playing, Bayes nets, decision trees, random forests and expectation maximization."
+      },
+      {
+        "title": "AI for robotics",
+        "source": "Georgia Tech, Python",
+        "description": "Built localization, control and planning with Kalman and particle filters, PID control, A*, dynamic programming and Graph SLAM."
+      }
+    ]
+  },
   "principles": [
     {
       "title": "Write it down",
@@ -679,7 +816,7 @@
   ],
   "education": [
     {
-      "degree": "M.S. Computer Science",
+      "degree": "M.S. Computer Science (Interactive Intelligence)",
       "school": "Georgia Institute of Technology",
       "years": "2020 — 2023",
       "note": "Online, part-time, alongside full-time work."
@@ -689,6 +826,18 @@
       "school": "Jadavpur University",
       "years": "2011 — 2015",
       "note": "Kolkata."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Deep Learning Specialization",
+      "issuer": "deeplearning.ai",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/B4FXTG3Y6GBL"
+    },
+    {
+      "title": "Software Design & Architecture",
+      "issuer": "University of Alberta",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/DX5374HC9HAS"
     }
   ],
   "links": [

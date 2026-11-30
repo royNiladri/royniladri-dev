@@ -9,7 +9,15 @@ const content = JSON.parse(
   readFileSync(new URL('../../src/content/content.json', import.meta.url), 'utf8'),
 ) as SiteContent;
 
-export const { profile, employers, caseStudies, skills, selfHosted } = content;
+export const {
+  profile,
+  employers,
+  caseStudies,
+  skills,
+  selfHosted,
+  aiWork,
+  certifications,
+} = content;
 
 export interface FlatProject {
   title: string;
