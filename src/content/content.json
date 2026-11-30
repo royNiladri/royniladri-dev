@@ -536,7 +536,7 @@
             },
             {
               "title": "js-big-decimal",
-              "description": "Published an npm package for exact decimal arithmetic in JavaScript, for very large and very small numbers. More than 13 million downloads so far, and over 100,000 a week.",
+              "description": "Started and published an npm package for decimal arithmetic in JavaScript, for very large and very small numbers; others have since contributed. More than 13 million downloads so far, and over 100,000 a week.",
               "skills": [
                 "Open source"
               ],
@@ -591,10 +591,10 @@
     {
       "slug": "js-big-decimal",
       "title": "js-big-decimal",
-      "org": "Open source, 2015–2018",
+      "org": "Open source, since 2017",
       "metric": "13M+",
       "metricLabel": "downloads",
-      "summary": "A small library for exact decimal arithmetic in JavaScript, published while at Visa.",
+      "summary": "A small library for decimal arithmetic in JavaScript, started and published while at Visa.",
       "layers": [
         "npm",
         "TypeScript",
