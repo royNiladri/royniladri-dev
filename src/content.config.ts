@@ -26,7 +26,7 @@ const stories = defineCollection({
       .default([]),
     /** Text-box flow diagram. Omit to hide the figure. */
     flow: z.array(z.string()).default([]),
-    /** Diagram with two alternative paths and a return loop. */
+    /** Diagram with two alternative paths and, optionally, a return loop. */
     flowLoop: z
       .object({
         before: z.array(step).min(1),
@@ -34,8 +34,9 @@ const stories = defineCollection({
           .array(z.object({ label: z.string(), steps: z.array(step).min(1) }))
           .length(2),
         after: step,
-        returnLabel: z.string(),
-        /** What follows the second save; sits outside the return loop. */
+        /** Set to draw a line from `after` back to the last `before` step. */
+        returnLabel: z.string().optional(),
+        /** What follows `after`; sits outside any return loop. */
         outcome: step.optional(),
       })
       .optional(),

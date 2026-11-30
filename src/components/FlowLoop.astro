@@ -1,7 +1,7 @@
 ---
 /**
- * Flow diagram with a fork and a return loop: shared steps, two alternative
- * paths, then one step that links back to the last shared step.
+ * Flow diagram with a fork: shared steps, two alternative paths, then one step
+ * that can loop back to the last shared step.
  */
 interface Step {
   title: string;
@@ -13,7 +13,7 @@ interface Props {
   branches: { label: string; steps: Step[] }[];
   after: Step;
   /** Says in words what the return line shows. */
-  returnLabel: string;
+  returnLabel?: string;
   /** What follows the last step; drawn below the return loop. */
   outcome?: Step;
 }
@@ -24,7 +24,7 @@ const lead = before.slice(0, -1);
 const anchor = before[before.length - 1]!;
 ---
 
-<div class="loop-flow">
+<div class:list={['loop-flow', { looped: returnLabel }]}>
   {
     lead.map((step) => (
       <>
@@ -38,7 +38,7 @@ const anchor = before[before.length - 1]!;
   }
 
   <div class="cycle">
-    <span class="rail" aria-hidden="true"></span>
+    {returnLabel && <span class="rail" aria-hidden="true" />}
 
     <div class="node">
       <span class="name">{anchor.title}</span>
@@ -70,7 +70,13 @@ const anchor = before[before.length - 1]!;
     <div class="node last">
       <span class="name">{after.title}</span>
       <span class="detail">{after.detail}</span>
-      <span class="return"><span aria-hidden="true">↺</span> {returnLabel}</span>
+      {
+        returnLabel && (
+          <span class="return">
+            <span aria-hidden="true">↺</span> {returnLabel}
+          </span>
+        )
+      }
     </div>
   </div>
 
@@ -94,7 +100,10 @@ const anchor = before[before.length - 1]!;
     --rail: 30px;
     display: flex;
     flex-direction: column;
-    /* Shared steps line up with the nodes inside the loop. */
+  }
+
+  /* Room for the return line; shared steps stay aligned with the loop. */
+  .looped {
     padding-left: var(--rail);
   }
 
@@ -238,10 +247,6 @@ const anchor = before[before.length - 1]!;
   .branch .node {
     position: relative;
     background: var(--card);
-  }
-
-  .branch .node:last-child {
-    flex: 1;
   }
 
   .branch .node + .node::before {

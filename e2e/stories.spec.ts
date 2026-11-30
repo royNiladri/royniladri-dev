@@ -54,6 +54,15 @@ test('the enrichment diagram shows both paths and the loop back', async ({
   await expect(diagram.locator('.outcome')).toContainText('UI refresh');
 });
 
+test('the audit trail diagram forks without a return loop', async ({ page }) => {
+  await page.goto('/stories/an-audit-trail-that-scales');
+
+  const diagram = page.locator('.loop-flow');
+  await expect(diagram.locator('.branch')).toHaveCount(2);
+  await expect(diagram.locator('.rail')).toHaveCount(0);
+  await expect(diagram.locator('.return')).toHaveCount(0);
+});
+
 test('a story deep-links into the matching role in the work history', async ({
   page,
 }) => {
