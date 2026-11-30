@@ -1,57 +1,70 @@
 ---
-subtitle: 'An audit trail nobody reads until it matters, made cheap enough to keep and fast enough to search.'
+subtitle: 'Batch imports were slow. The fix was to group audit writes without leaving history noticeably behind.'
 metrics:
   - value: '50%+'
     label: 'faster responses'
   - value: 'A/B'
-    label: 'every change measured'
-flow:
-  - 'Import job'
-  - 'Change events'
-  - 'Batched writes'
-  - 'Elasticsearch'
-  - 'Search · DR'
-flowCaption: 'How a change becomes a searchable event (simplified diagram)'
+    label: 'metrics used in tuning'
+flowLoop:
+  before:
+    - title: 'Record change'
+      detail: 'A change comes from an import, an update or a bulk update.'
+  branches:
+    - label: 'Jobs, such as imports and bulk updates'
+      steps:
+        - title: 'Collect'
+          detail: 'Changes are held in memory for a short time. No queue is involved.'
+        - title: 'Flush'
+          detail: 'A batch is written when it reaches a size limit or a time limit, whichever comes first. The write is synchronous, as part of the import.'
+        - title: 'Commit or cancel'
+          detail: 'The record update commits only if the audit write succeeds. If the write fails, the update is cancelled.'
+    - label: 'Edits in the UI'
+      steps:
+        - title: 'Edit'
+          detail: 'A user changes a record on screen.'
+        - title: 'No visible wait'
+          detail: 'To the user, the history update appears instant.'
+  after:
+    title: 'Audit history in Elasticsearch'
+    detail: 'The history can be searched. For jobs, it follows after a brief delay.'
+  outcome:
+    title: 'Age through storage tiers'
+    detail: 'Time-based rollover with hot, warm and cold storage.'
+flowCaption: 'How a change reaches the audit history (simplified)'
 ---
 
 ## Context
 
-Every change to a mastered record has to be answerable later: what changed, who
-changed it, when. It is the kind of feature that is invisible until an auditor
-or an incident asks for it, and then it is the only feature that matters.
-
-The cost of that promise showed up in import jobs. A large import is millions of
-small changes, and each one was landing in the search index on its own. The
-write path, not the read path, was the expensive part.
+An audit trail records the history of changes to data. In our product, batch
+imports were slow. Edits made one at a time in the UI did not feel slow, so the
+problem to solve was the work done by jobs.
 
 ## What I did
 
-I moved import jobs onto batched writes into Elasticsearch, and treated the
-batching as a tuning problem rather than a constant: batch size, flush timing
-and back-pressure all had to hold up under a job far larger than anything in the
-test fixtures.
+I built the batching optimisation for Elasticsearch and tuned it. Changes were
+held in memory for a short time, without a queue. A batch was written when it
+reached a size limit or a time limit, whichever came first, so a quiet period
+did not leave a part-filled batch waiting for more records.
 
-Around that I brought the rest of what an audit trail needs to be trustworthy —
-search over the history, lifecycle management so it does not grow forever,
-disaster recovery, and an honest account of eventual consistency: how long after
-a change the trail is guaranteed to show it, and what the UI says in the gap.
+The batch write was synchronous, as part of the import. If the audit write failed,
+the record update was cancelled and not committed, so that a failed write did not
+leave the record and its audit trail disagreeing.
 
-Every change shipped with A/B performance metrics. Before and after, same
-workload, numbers attached.
+The same work also brought search and lifecycle management to the audit trail.
+Storage used time-based rollover with hot, warm and cold tiers. New entries went
+into the current index, and rollover periodically started a new one. Older
+indices then moved to tiers meant for data that is changed or searched less often.
 
-## The hard part
+## Finding the balance
 
-Batching trades freshness for throughput, and the argument is about how much.
-Too eager and the saving disappears; too lazy and a user who just made a change
-does not see it in the history, which reads as a bug no matter what the design
-doc says.
+There were two settings to tune: how many records a batch could hold, and how
+long it could wait. The aim was to make the whole batch fast without delaying the
+history unreasonably or letting too much build up before a write. We tested
+different combinations to find that balance, with A/B performance metrics.
 
-Settling that needed measurement rather than opinion, which is why the A/B
-metrics came first and the tuning came second.
+The history was eventually consistent for jobs, with a brief delay that had
+little effect on someone running one. In the UI, it appeared instant.
 
 ## Outcome
 
-Operating cost fell by 30% and response times improved by more than 50%, with
-the before-and-after numbers to back both. The audit trail kept its guarantees,
-and the batching approach became the reference for other write-heavy paths in
-the product.
+Operating cost fell by 30% and response times improved by more than 50%.

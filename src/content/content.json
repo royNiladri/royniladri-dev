@@ -580,12 +580,12 @@
       "org": "Informatica, 2020–2021",
       "metric": "−30%",
       "metricLabel": "operating cost, with 50%+ faster responses",
-      "summary": "Elasticsearch batching for import jobs, with every change measured by A/B performance metrics.",
+      "summary": "Batched Elasticsearch writes to speed up slow imports, tuned with A/B performance metrics.",
       "layers": [
         "Import jobs",
         "Elasticsearch",
         "Search",
-        "Disaster recovery"
+        "Lifecycle"
       ]
     },
     {
