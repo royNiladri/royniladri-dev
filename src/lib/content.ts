@@ -25,6 +25,8 @@ export const {
   photography,
   writing,
   education,
+  certifications,
+  aiWork,
   links,
   techIcons,
 } = content;

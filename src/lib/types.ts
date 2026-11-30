@@ -102,11 +102,29 @@ export interface Profile {
   heroPhoto: string;
 }
 
+/** AI/ML work shown on the home page. */
+export interface AiWork {
+  intro: string;
+  featured: {
+    eyebrow: string;
+    title: string;
+    summary: string;
+    points: string[];
+    /** Limits of the project, always shown with it. */
+    status: string;
+    tech: string[];
+    link?: Link;
+  };
+  items: { title: string; source: string; description: string }[];
+}
+
 export interface SiteContent {
   profile: Profile;
   skills: string[];
   employers: Employer[];
   caseStudies: CaseStudy[];
+  aiWork: AiWork;
+  certifications: { title: string; issuer: string; url: string }[];
   principles: Principle[];
   testimonials: Testimonial[];
   selfHosted: {

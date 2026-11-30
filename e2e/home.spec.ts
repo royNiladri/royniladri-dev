@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { caseStudies, profile, selfHosted } from './helpers/content.ts';
+import {
+  aiWork,
+  caseStudies,
+  certifications,
+  profile,
+  selfHosted,
+} from './helpers/content.ts';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -35,6 +41,29 @@ test('every case study has a card that links to its story', async ({ page }) => 
     .getByRole('link', { name: 'All work history →' })
     .click();
   await expect(page).toHaveURL(/\/work$/);
+});
+
+test('the AI section shows the project with its limits, and certifications link out', async ({
+  page,
+}) => {
+  const section = page.locator('#ai');
+  await expect(section).toContainText(aiWork.featured.title);
+  await expect(section).toContainText(aiWork.featured.status);
+  const { link } = aiWork.featured;
+  if (link) {
+    await expect(
+      section.getByRole('link', { name: link.label }),
+    ).toHaveAttribute('href', link.url);
+  }
+  for (const item of aiWork.items) {
+    await expect(section.getByRole('heading', { name: item.title })).toBeVisible();
+  }
+
+  for (const cert of certifications) {
+    await expect(
+      page.getByRole('link', { name: cert.title }),
+    ).toHaveAttribute('href', cert.url);
+  }
 });
 
 test('the self-hosted section lists every service and the backup chain', async ({

@@ -1,0 +1,150 @@
+---
+/** AI/ML work: one featured project, then smaller cards. */
+import { aiWork } from '~/lib/content.ts';
+
+const { featured, items, intro } = aiWork;
+---
+
+<section class="section shell stack ai" id="ai">
+  <div class="head">
+    <h2 class="h2">AI &amp; ML</h2>
+    <p class="intro">{intro}</p>
+  </div>
+
+  <article class="featured">
+    <p class="eyebrow">{featured.eyebrow}</p>
+    <h3 class="featured-title">{featured.title}</h3>
+    <p class="summary">{featured.summary}</p>
+    <ul class="points">
+      {featured.points.map((point) => <li>{point}</li>)}
+    </ul>
+    <p class="status">{featured.status}</p>
+    <div class="tag-row">
+      {featured.tech.map((name) => <span class="tag">{name}</span>)}
+    </div>
+    {
+      featured.link && (
+        <a class="more-link repo" href={featured.link.url} rel="noopener">
+          {featured.link.label} →
+        </a>
+      )
+    }
+  </article>
+
+  <ul class="grid">
+    {
+      items.map((item) => (
+        <li class="card">
+          <h3 class="title">{item.title}</h3>
+          <p class="source">{item.source}</p>
+          <p class="text">{item.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .ai {
+    gap: 24px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .intro,
+  .source,
+  .status {
+    color: var(--mute);
+  }
+
+  .featured,
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .featured {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 36px;
+    border-radius: var(--r-story);
+  }
+
+  .repo {
+    align-self: flex-start;
+  }
+
+  .featured-title {
+    font: 400 28px/1.2 var(--font-serif);
+  }
+
+  .summary {
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 75ch;
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+    max-width: 85ch;
+    line-height: 1.6;
+  }
+
+  .status {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 85ch;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px;
+    border-radius: var(--r-card);
+  }
+
+  .title {
+    font: 600 19px var(--font-serif);
+  }
+
+  .source {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 860px) {
+    .featured {
+      padding: 24px 20px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

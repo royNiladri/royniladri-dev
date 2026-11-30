@@ -1,6 +1,6 @@
 ---
 /** Two list columns: writing and teaching, then education. */
-import { writing, education } from '~/lib/content.ts';
+import { writing, education, certifications } from '~/lib/content.ts';
 ---
 
 <section class="shell grid" id="writing">
@@ -39,6 +39,20 @@ import { writing, education } from '~/lib/content.ts';
                 {item.school} · {item.years}
               </span>
             </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="h3">Certifications</h2>
+    <ul class="list">
+      {
+        certifications.map((item) => (
+          <li>
+            <a class="row" href={item.url} rel="noopener">
+              <span class="title">{item.title}</span>
+              <span class="sub">{item.issuer}</span>
+            </a>
           </li>
         ))
       }
